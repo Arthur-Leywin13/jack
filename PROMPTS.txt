@@ -1,0 +1,21 @@
+THE CHRISTMAS CODE (1/2): RUN IT
+Download https://motion.lucaradez.com/christmas-tree.zip into a new folder and unzip it. Read README.md, then set it up on this computer. The only thing to install is uv.
+
+Render one frame first:
+uv run render.py --still 18
+Open the PNG. You should see a Christmas tree made of coloured letters, with its lights on and words in the snow. If you don't, fix it before you go on.
+
+Then render the whole video with my words and my name:
+uv run render.py --words "[YOUR WORDS]" --handle "[@you]"
+
+Words can be up to 15 characters, without accents. When it is done, open the video and tell me where it is.
+
+THE CHRISTMAS CODE (2/2): TURN IT INTO SOMETHING ELSE
+In this folder, christmas_tree.py describes a scene as 3D points and render.py turns it into letters. Copy the folder, and in the copy replace the tree with [a lighthouse, a sneaker, my city].
+
+- Edit only christmas_tree.py. render.py needs its score, BAR, TAU, Y1, TIP, materials, note, polar, envelope, comet, wish and build: keep those names.
+- Each part is a function that takes q and calls q.add. Y is up, the ground is y = 0, the subject is about 2.7 tall and turns on the vertical axis.
+- Each part is born on a note, with note(bar, k). Snow puffs up at the eight SPOTS of render.py on the GIFTS bar: land something there.
+- Big, simple volumes, strong contrast. A letter covers 12 x 18 pixels: small details disappear. For white use WRAP, because SNOW starts green.
+
+Build one part at a time. After each one, render stills at seconds 4, 8 and 18, open them, and tell me what does not read as [my subject] yet.
