@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b0a"><title>Christmas Tree — Make a wish</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#080b0a;--panel:#101613;--line:#26352c;--gold:#d6b56e;--green:#1d6a43;--text:#edf1e9;--muted:#9aa69b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1c3829 0,#0b110d 42%,#080b0a 78%);color:var(--text);font-family:'DM Mono',monospace;min-height:100vh}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid #26352c88;position:relative;z-index:2}
+.brand{font-size:12px;letter-spacing:.2em;color:var(--gold)}.topnote{font-size:10px;color:var(--muted);letter-spacing:.12em}
+main{max-width:1200px;margin:auto;padding:42px 24px 70px}.intro{text-align:center;margin-bottom:30px}.eyebrow{font-size:10px;color:var(--gold);letter-spacing:.3em}.intro h1{font:600 clamp(36px,6vw,64px)/1.1 'Playfair Display',serif;margin:12px 0}.intro p{font-size:12px;color:var(--muted);margin:0}
+.workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:18px;align-items:stretch}
+.preview{position:relative;min-height:600px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#183523 0,#0a120d 50%,#070a08 100%);display:flex;align-items:center;justify-content:center}
+canvas{width:100%;height:100%;position:absolute;inset:0}.preview-label{position:absolute;top:20px;left:22px;color:#c3d0c2;font-size:9px;letter-spacing:.2em}.preview-bottom{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:10px;color:#a8b6a8;letter-spacing:.18em;pointer-events:none}
+.panel{border:1px solid var(--line);border-radius:16px;background:#101713e8;padding:24px;display:flex;flex-direction:column;gap:20px}.panel h2{font:600 24px 'Playfair Display',serif;margin:0}.group{display:flex;flex-direction:column;gap:9px}.group label{font-size:10px;letter-spacing:.15em;color:#b7c2b6;text-transform:uppercase}.group input[type=text]{background:#080e0a;border:1px solid #314238;border-radius:8px;color:white;padding:12px;font:13px 'DM Mono',monospace;width:100%;outline:none}.group input:focus{border-color:var(--gold)}.colors{display:flex;gap:10px;flex-wrap:wrap}.swatch{width:30px;height:30px;border-radius:50%;border:2px solid #637269;cursor:pointer;padding:0}.swatch.active{outline:2px solid var(--gold);outline-offset:3px}.toggle{display:flex;align-items:center;justify-content:space-between;color:#c5cec5;font-size:11px}.toggle input{accent-color:var(--gold);width:16px;height:16px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto}.btn{border:1px solid #5b684f;border-radius:8px;padding:13px 14px;background:transparent;color:#e8eee5;font:10px 'DM Mono',monospace;letter-spacing:.1em;cursor:pointer;flex:1}.btn.primary{background:var(--gold);border-color:var(--gold);color:#15160f;font-weight:500}.btn:hover{filter:brightness(1.12)}.hint{font-size:9px;color:#819084;line-height:1.7}.status{font-size:10px;color:var(--gold);min-height:14px}
+footer{text-align:center;padding:25px;color:#67756a;font-size:9px;letter-spacing:.12em}
+@media(max-width:780px){main{padding:30px 14px 48px}.workspace{grid-template-columns:1fr}.preview{min-height:520px}.panel{padding:20px}.topnote{display:none}}
+</style></head>
+<body>
+<header><div class="brand">✦ CHRISTMAS STUDIO</div><div class="topnote">A SMALL WISH, MADE OF LIGHT</div></header>
+<main><section class="intro"><div class="eyebrow">THE HOLIDAY EDITION</div><h1>Make your own Christmas.</h1><p>Personnalise ton arbre, puis capture ton animation.</p></section>
+<section class="workspace">
+<div class="preview"><canvas id="scene"></canvas><div class="preview-label">LIVE PREVIEW · 3D-INSPIRED</div><div class="preview-bottom" id="previewWish">MERRY CHRISTMAS</div></div>
+<aside class="panel"><h2>Your little world</h2>
+<div class="group"><label for="wish">Ton message</label><input id="wish" type="text" maxlength="24" value="MERRY CHRISTMAS"></div>
+<div class="group"><label>Couleur de l'arbre</label><div class="colors" id="treeColors"><button class="swatch active" data-color="#1d6a43" style="background:#1d6a43" aria-label="Vert sapin"></button><button class="swatch" data-color="#315c80" style="background:#315c80" aria-label="Bleu nuit"></button><button class="swatch" data-color="#786044" style="background:#786044" aria-label="Bronze"></button><button class="swatch" data-color="#65736c" style="background:#65736c" aria-label="Argent"></button></div></div>
+<div class="group"><label>Décorations</label><label class="toggle">Guirlandes lumineuses <input id="lights" type="checkbox" checked></label><label class="toggle">Boules et cadeaux <input id="ornaments" type="checkbox" checked></label><label class="toggle">Neige animée <input id="snow" type="checkbox" checked></label></div>
+<div class="actions"><button class="btn" id="music">♫ Musique</button><button class="btn primary" id="record">● Capturer 10 s</button></div>
+<div class="status" id="status" aria-live="polite"></div><div class="hint">La capture utilise l'enregistreur vidéo intégré du navigateur (format WebM selon ton appareil). Ce prototype web possède son propre rendu animé : il ne lance pas encore le moteur Python/OpenGL original.</div>
+</aside></section></main><footer>MADE FOR A QUIETER KIND OF MAGIC · CHRISTMAS STUDIO</footer>
+<audio id="carol" src="/carol.m4a" preload="none" loop></audio>
+<script>
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d'),wish=document.getElementById('wish'),previewWish=document.getElementById('previewWish'),status=document.getElementById('status');
+let treeColor='#1d6a43',rotation=0,recording=false;
+function resize(){const dpr=Math.min(devicePixelRatio||1,2),r=canvas.getBoundingClientRect();canvas.width=r.width*dpr;canvas.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}new ResizeObserver(resize).observe(canvas);
+const flakes=Array.from({length:100},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+0.5,s:Math.random()*.35+.12}));
+function draw(t){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;ctx.clearRect(0,0,w,h);const cx=w/2,base=h*.79,scale=Math.min(w*.42,h*.55);rotation+=.002;
+const glow=ctx.createRadialGradient(cx,base*.68,5,cx,base*.68,scale*1.4);glow.addColorStop(0,'#254b32aa');glow.addColorStop(1,'#07100b00');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+const top=base-scale*1.25;for(let layer=0;layer<9;layer++){const y=top+layer*scale*.135,half=(layer+1)*scale*.075;ctx.beginPath();ctx.moveTo(cx,y);ctx.quadraticCurveTo(cx-half*.55,y+scale*.17,cx-half,y+scale*.19);ctx.lineTo(cx+half,y+scale*.19);ctx.quadraticCurveTo(cx+half*.55,y+scale*.17,cx,y);ctx.closePath();ctx.fillStyle=treeColor;ctx.globalAlpha=.92-layer*.025;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle='#9ebc8b33';ctx.lineWidth=1;ctx.stroke()}
+ctx.fillStyle='#765035';ctx.fillRect(cx-scale*.045,base-scale*.02,scale*.09,scale*.19);
+if(document.getElementById('ornaments').checked){for(let i=0;i<34;i++){const layer=i%9,y=top+layer*scale*.135+scale*.12,half=(layer+1)*scale*.075*.85,ang=i*2.399+rotation*2,x=cx+Math.sin(ang)*half*.85;ctx.beginPath();ctx.arc(x,y,Math.max(2.5,scale*.012),0,Math.PI*2);ctx.fillStyle=['#d7b56c','#b94d42','#dce6e0','#456caa'][i%4];ctx.fill()}}
+if(document.getElementById('lights').checked){for(let i=0;i<65;i++){const y=top+(i%15)*scale*.078,half=(i%15+1)*scale*.04,x=cx+Math.sin(i*1.7+rotation*3)*half;ctx.beginPath();ctx.arc(x,y,2.2,0,Math.PI*2);ctx.fillStyle=i%3?'#ffe7a1':'#b6e7ff';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=10;ctx.fill();ctx.shadowBlur=0}}
+ctx.save();ctx.translate(cx,top-scale*.04);ctx.rotate(rotation*.4);ctx.fillStyle='#e4c47a';ctx.shadowColor='#e4c47a';ctx.shadowBlur=24;ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?scale*.035:scale*.09;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.restore();
+if(document.getElementById('snow').checked){ctx.fillStyle='#e6f0f0';for(const f of flakes){f.y+=f.s*.0018;if(f.y>1)f.y=0;ctx.globalAlpha=.35+f.r*.15;ctx.beginPath();ctx.arc(f.x*w,f.y*h,f.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1}
+ctx.textAlign='center';ctx.font='600 '+Math.max(13,scale*.065)+'px Georgia';ctx.fillStyle='#e8d7a9';ctx.shadowColor='#d9b66b';ctx.shadowBlur=12;ctx.fillText(wish.value.toUpperCase().slice(0,24),cx,base+scale*.27,w*.85);ctx.shadowBlur=0;requestAnimationFrame(draw)}
+requestAnimationFrame(draw);wish.addEventListener('input',()=>previewWish.textContent=wish.value.toUpperCase());
+document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));b.classList.add('active');treeColor=b.dataset.color}));
+const audio=document.getElementById('carol');document.getElementById('music').onclick=async()=>{try{if(audio.paused){await audio.play();status.textContent='Musique activée.'}else{audio.pause();status.textContent='Musique en pause.'}}catch{status.textContent='Musique indisponible sur ce navigateur.'}};
+document.getElementById('record').onclick=async()=>{if(!canvas.captureStream||!window.MediaRecorder){status.textContent='La capture vidéo n’est pas prise en charge ici.';return}const btn=document.getElementById('record');try{const stream=canvas.captureStream(30),rec=new MediaRecorder(stream);const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{const blob=new Blob(chunks,{type:rec.mimeType||'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='christmas-tree.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);status.textContent='Vidéo enregistrée : christmas-tree.webm';btn.disabled=false;btn.textContent='● Capturer 10 s'};rec.start();btn.disabled=true;btn.textContent='Capture en cours…';status.textContent='Enregistrement de 10 secondes…';setTimeout(()=>rec.stop(),10000)}catch(e){status.textContent='Impossible de démarrer la capture sur cet appareil.';btn.disabled=false}};
+</script></body></html>
