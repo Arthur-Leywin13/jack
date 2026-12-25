@@ -1,0 +1,10 @@
+.ssh/
+.termux/
+.npm/
+.gitconfig
+.lesshst
+node_modules/
+__pycache__/
+.venv/
+.env
+*.mp4
