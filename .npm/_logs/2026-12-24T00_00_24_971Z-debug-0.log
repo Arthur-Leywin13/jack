@@ -1,0 +1,22 @@
+0 verbose cli /data/data/com.termux/files/usr/bin/node /data/data/com.termux/files/usr/bin/npm
+1 info using npm@12.2.3
+2 info using node@v26.15.1
+3 silly config load:file:/data/data/com.termux/files/usr/lib/node_modules/npm/npmrc
+4 silly config load:file:/data/data/com.termux/files/home/downloads/Legacy-post-tg/legacy-post/.npmrc
+5 silly config load:file:/data/data/com.termux/files/home/.npmrc
+6 silly config load:file:/data/data/com.termux/files/usr/etc/npmrc
+7 verbose title npm rebuild sqlite3
+8 verbose argv "rebuild" "sqlite3"
+9 verbose logfile logs-max:10 dir:/data/data/com.termux/files/home/.npm/_logs/2026-12-24T00_00_24_971Z-
+10 verbose logfile /data/data/com.termux/files/home/.npm/_logs/2026-12-24T00_00_24_971Z-debug-0.log
+11 warn Unknown env config "build-from-source". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+12 silly logfile start cleaning logs, removing 2 files
+13 silly packumentCache heap:1174405120 maxSize:293601280 maxEntrySize:146800640
+14 silly logfile done cleaning log files
+15 warn rebuild 1 package had install scripts blocked because they are not covered by allowScripts. Run `npm install-scripts ls` to review.
+16 verbose cwd /data/data/com.termux/files/home/downloads/Legacy-post-tg/legacy-post
+17 verbose os Linux 4.9.112-16352588
+18 verbose node v26.15.1
+19 verbose npm  v12.2.3
+20 verbose exit 0
+21 info ok

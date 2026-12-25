@@ -1,0 +1,99 @@
+0 verbose cli /data/data/com.termux/files/usr/bin/node /data/data/com.termux/files/usr/bin/npm
+1 info using npm@12.2.3
+2 info using node@v26.15.1
+3 silly config load:file:/data/data/com.termux/files/usr/lib/node_modules/npm/npmrc
+4 silly config load:file:/data/data/com.termux/files/home/downloads/Legacy-post-tg/legacy-post/.npmrc
+5 silly config load:file:/data/data/com.termux/files/home/.npmrc
+6 silly config load:file:/data/data/com.termux/files/usr/etc/npmrc
+7 verbose title npm audit
+8 verbose argv "audit"
+9 verbose logfile logs-max:10 dir:/data/data/com.termux/files/home/.npm/_logs/2026-12-24T02_27_20_797Z-
+10 verbose logfile /data/data/com.termux/files/home/.npm/_logs/2026-12-24T02_27_20_797Z-debug-0.log
+11 silly logfile start cleaning logs, removing 1 files
+12 silly packumentCache heap:1174405120 maxSize:293601280 maxEntrySize:146800640
+13 silly logfile done cleaning log files
+14 silly audit bulk request {
+14 silly audit   '@types/debug': [ '4.1.13' ],
+14 silly audit   '@types/ms': [ '2.1.0' ],
+14 silly audit   '@types/node': [ '26.6.12' ],
+14 silly audit   '@types/validator': [ '13.15.11' ],
+14 silly audit   abbrev: [ '4.0.0' ],
+14 silly audit   'base64-js': [ '1.5.1' ],
+14 silly audit   bindings: [ '1.5.0' ],
+14 silly audit   bl: [ '4.1.0' ],
+14 silly audit   buffer: [ '5.7.1' ],
+14 silly audit   debug: [ '4.4.3' ],
+14 silly audit   'decompress-response': [ '6.0.0' ],
+14 silly audit   'deep-extend': [ '0.6.0' ],
+14 silly audit   'detect-libc': [ '2.1.2' ],
+14 silly audit   dotenv: [ '18.0.10' ],
+14 silly audit   dottie: [ '2.0.7' ],
+14 silly audit   'end-of-stream': [ '1.4.5' ],
+14 silly audit   'env-paths': [ '2.2.1' ],
+14 silly audit   'expand-template': [ '2.0.3' ],
+14 silly audit   'exponential-backoff': [ '3.1.3' ],
+14 silly audit   fdir: [ '6.5.0' ],
+14 silly audit   'file-uri-to-path': [ '1.0.0' ],
+14 silly audit   'fs-constants': [ '1.0.0' ],
+14 silly audit   'github-from-package': [ '0.0.0' ],
+14 silly audit   'graceful-fs': [ '4.2.12' ],
+14 silly audit   ieee754: [ '1.2.1' ],
+14 silly audit   inflection: [ '1.13.4' ],
+14 silly audit   inherits: [ '2.0.4' ],
+14 silly audit   ini: [ '1.3.8' ],
+14 silly audit   isexe: [ '4.0.0' ],
+14 silly audit   lodash: [ '4.18.1' ],
+14 silly audit   'mimic-response': [ '3.1.0' ],
+14 silly audit   minimist: [ '1.2.8' ],
+14 silly audit   'mkdirp-classic': [ '0.5.3' ],
+14 silly audit   moment: [ '2.31.0' ],
+14 silly audit   'moment-timezone': [ '0.5.48' ],
+14 silly audit   ms: [ '2.1.3' ],
+14 silly audit   'napi-build-utils': [ '2.0.0' ],
+14 silly audit   'node-abi': [ '3.106.0' ],
+14 silly audit   'node-addon-api': [ '8.9.2' ],
+14 silly audit   'node-gyp': [ '12.4.0' ],
+14 silly audit   'node-telegram-bot-api': [ '2.5.0' ],
+14 silly audit   nopt: [ '9.0.0' ],
+14 silly audit   once: [ '1.4.0' ],
+14 silly audit   'pg-connection-string': [ '2.14.1' ],
+14 silly audit   picomatch: [ '4.0.7' ],
+14 silly audit   'prebuild-install': [ '7.1.3' ],
+14 silly audit   'proc-log': [ '6.1.0' ],
+14 silly audit   pump: [ '3.0.4' ],
+14 silly audit   rc: [ '1.2.8' ],
+14 silly audit   'readable-stream': [ '3.6.2' ],
+14 silly audit   'retry-as-promised': [ '7.1.1' ],
+14 silly audit   'safe-buffer': [ '5.2.1' ],
+14 silly audit   semver: [ '7.8.6' ],
+14 silly audit   sequelize: [ '6.37.8' ],
+14 silly audit   'sequelize-pool': [ '7.1.0' ],
+14 silly audit   'simple-concat': [ '1.0.1' ],
+14 silly audit   'simple-get': [ '4.0.1' ],
+14 silly audit   sqlite3: [ '6.0.1' ],
+14 silly audit   string_decoder: [ '1.4.0' ],
+14 silly audit   'strip-json-comments': [ '2.0.1' ],
+14 silly audit   tar: [ '8.2.0' ],
+14 silly audit   'tar-fs': [ '2.1.6' ],
+14 silly audit   chownr: [ '1.1.4' ],
+14 silly audit   'tar-stream': [ '2.2.0' ],
+14 silly audit   tinyglobby: [ '0.2.17' ],
+14 silly audit   'toposort-class': [ '1.0.1' ],
+14 silly audit   'tunnel-agent': [ '0.6.0' ],
+14 silly audit   undici: [ '6.29.2' ],
+14 silly audit   'undici-types': [ '8.9.0' ],
+14 silly audit   'util-deprecate': [ '1.0.2' ],
+14 silly audit   uuid: [ '11.1.1' ],
+14 silly audit   validator: [ '13.15.35' ],
+14 silly audit   which: [ '6.0.1' ],
+14 silly audit   wkx: [ '0.5.0' ],
+14 silly audit   wrappy: [ '1.0.2' ]
+14 silly audit }
+15 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 2718ms
+16 silly audit report {}
+17 verbose cwd /data/data/com.termux/files/home/downloads/Legacy-post-tg/legacy-post
+18 verbose os Linux 4.9.112-16352588
+19 verbose node v26.15.1
+20 verbose npm  v12.2.3
+21 verbose exit 0
+22 info ok

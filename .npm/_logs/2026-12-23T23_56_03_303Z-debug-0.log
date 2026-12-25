@@ -1,0 +1,21 @@
+0 verbose cli /data/data/com.termux/files/usr/bin/node /data/data/com.termux/files/usr/bin/npm
+1 info using npm@12.2.3
+2 info using node@v26.15.1
+3 silly config load:file:/data/data/com.termux/files/usr/lib/node_modules/npm/npmrc
+4 silly config load:file:/data/data/com.termux/files/home/downloads/Legacy-post-tg/legacy-post/.npmrc
+5 silly config load:file:/data/data/com.termux/files/home/.npmrc
+6 silly config load:file:/data/data/com.termux/files/usr/etc/npmrc
+7 verbose title npm test
+8 verbose argv "test"
+9 verbose logfile logs-max:10 dir:/data/data/com.termux/files/home/.npm/_logs/2026-12-23T23_56_03_303Z-
+10 verbose logfile /data/data/com.termux/files/home/.npm/_logs/2026-12-23T23_56_03_303Z-debug-0.log
+11 silly logfile start cleaning logs, removing 1 files
+12 notice run legacy-post@1.0.0 test
+13 notice run node --test test/*.test.js
+14 silly logfile done cleaning log files
+15 verbose cwd /data/data/com.termux/files/home/downloads/Legacy-post-tg/legacy-post
+16 verbose os Linux 4.9.112-16352588
+17 verbose node v26.15.1
+18 verbose npm  v12.2.3
+19 verbose exit 0
+20 info ok
